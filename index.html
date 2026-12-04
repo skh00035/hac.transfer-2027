@@ -46,16 +46,63 @@
 #quotaBody .quota-note{color:var(--muted)}
 #quotaBody .quota-caps{margin:4px 0 0;color:var(--muted);font-size:.9em;font-weight:400}
 @media(max-width:620px){#quotaBody .quota-table{margin:12px 0;font-size:13px;line-height:1.38}#quotaBody .quota-table th,#quotaBody .quota-table td{padding:5px 4px}#quotaBody .quota-table caption{padding:6px 5px}#quotaBody .quota-table col:nth-child(3){width:18%}#quotaBody .notice{font-size:13px;padding:7px 8px}}
+
+#schedule .cal-filter{box-sizing:border-box;max-width:100%;min-width:0;border:1px solid #9fadc0;border-radius:9px;background:#fff}
+#schedule .cal-filter summary{padding:8px 12px;white-space:normal;overflow-wrap:anywhere}
+#schedule .cal-filter summary:focus-visible{outline:3px solid #d88c22;outline-offset:2px}
+#schedule .cal-filter-panel{padding:8px 10px;border-top:1px solid var(--line)}
+#schedule .cal-filter-panel button{padding:4px 9px;margin-bottom:5px}
+#schedule .cal-filter-list{max-height:240px;overflow:auto;padding:3px 5px}
+#schedule .cal-filter-list label{display:flex;align-items:center;gap:8px;padding:5px 0;font-weight:400;cursor:pointer}
+#schedule .cal-filter-list input{margin:0;flex:none;accent-color:var(--brand)}
+#schedule .schedule-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;align-items:start;gap:10px 12px}
+#schedule .filter-col{display:grid;gap:5px;min-width:0;position:relative}
+#schedule .filter-title{display:block;font-size:13px;line-height:20px;font-weight:750;color:var(--muted)}
+#schedule .cal-filter summary,#schedule #view,#schedule #clearCal{height:42px;line-height:24px;padding:8px 12px;font-weight:400}
+#schedule .cal-filter summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#schedule .cal-filter[open] .cal-filter-panel{position:absolute;z-index:5;top:calc(100% + 4px);left:0;width:max(100%,min(250px,calc(100vw - 42px)));border:1px solid #9fadc0;border-radius:9px;background:white;box-shadow:0 8px 24px #112f5026}
+#schedule #clearCal{margin-top:25px;white-space:nowrap}
+#admission th,#admission td{vertical-align:top;overflow-wrap:anywhere}
+#admission th[scope=row]{background:#f6f9fd}
+#admission a{color:var(--brand);text-underline-offset:2px}
+#admission .admission-contact small{display:block;color:var(--muted)}
+@media(max-width:700px){#schedule .schedule-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#schedule #clearCal{justify-self:start}#schedule .filter-col:nth-child(2) .cal-filter-panel{left:auto;right:0}}
+.aligned-filters{display:grid;grid-template-columns:repeat(var(--filter-count,2),minmax(0,1fr)) auto;align-items:end;gap:10px 12px}
+#quota .aligned-filters{--filter-count:3}
+.aligned-filters label{gap:5px;min-width:0}
+.aligned-filters .filter-title{display:block;font-size:13px;line-height:20px;font-weight:750;color:var(--muted)}
+.aligned-filters select,.aligned-filters input,.aligned-filters button{height:42px;min-width:0;line-height:24px;padding:8px 12px;font-weight:400}
+.aligned-filters select,.aligned-filters input{width:100%}
+.aligned-filters button{white-space:nowrap}
+#admission .admission-filters{grid-template-columns:minmax(0,320px)}
+#admission .admission-status{margin:0 0 8px}
+#admission .admission-link-mobile{display:none}
+#admission .admission-phone{display:inline-block}
+@media(max-width:700px){#quota .aligned-filters,#method .aligned-filters{grid-template-columns:repeat(2,minmax(0,1fr))}#method #clearMethod{grid-column:2;justify-self:end}}
+@media(max-width:620px){
+ #admission table{table-layout:fixed;font-size:13px;line-height:1.45;letter-spacing:-.015em}
+ #admission caption{padding:8px 7px}
+ #admission th,#admission td{padding:8px 5px;word-break:keep-all}
+ #admission thead th:nth-child(2){width:39%}
+ #admission thead th:nth-child(3){width:26%}
+ #admission .admission-phone{font-size:12px;letter-spacing:-.025em;overflow-wrap:anywhere}
+ #admission .admission-contact small{font-size:11px;line-height:1.4;margin-top:2px}
+ #admission .admission-link-full{display:none}
+ #admission .admission-link-mobile{display:inline}
+ #admission td a{display:inline-block;min-height:24px}
+}
+@media(max-width:360px){#admission{padding-inline:9px}#admission th,#admission td{padding-inline:4px}}
 </style></head><body>
-<header><div><p class="eyebrow">편입학 모집요강 한눈에 보기</p><h1>2027학년도 편입학</h1><p>대학별 전형일정, 모집단위별 선발인원, 전형방법을 확인하세요.</p></div></header>
-<main><nav aria-label="페이지 메뉴"><button type="button" id="tabCal" aria-pressed="true" aria-controls="schedule">전형일정</button><button type="button" id="tabQuota" aria-pressed="false" aria-controls="quota">대학별 전공 모집인원</button><button type="button" id="tabMethod" aria-pressed="false" aria-controls="method">전형방법</button></nav>
-<section class="panel" id="schedule"><h2>전형일정</h2><p class="sub">대학과 일정 항목을 선택하세요. 달력의 일정을 누르면 대상과 세부 시각을 볼 수 있습니다.</p>
-<div class="bar"><label>대학<select id="calSchool"></select></label><label>일정 항목<select id="calType"></select></label><label>보기 방식<select id="view"><option value="calendar">월간 달력</option><option value="monthList">월별 목록</option><option value="allList">전체 일정 목록</option></select></label><button type="button" id="clearCal">필터 초기화</button></div>
+<header><div><p class="eyebrow">편입학 모집요강 한눈에 보기</p><h1>2027학년도 편입학</h1><p>대학별 전형일정, 모집단위별 선발인원, 전형방법과 입학처를 확인하세요.</p></div></header>
+<main><nav aria-label="페이지 메뉴"><button type="button" id="tabCal" aria-pressed="true" aria-controls="schedule">전형일정</button><button type="button" id="tabQuota" aria-pressed="false" aria-controls="quota">대학별 전공 모집인원</button><button type="button" id="tabMethod" aria-pressed="false" aria-controls="method">전형방법</button><button type="button" id="tabAdmission" aria-pressed="false" aria-controls="admission">입학처</button></nav>
+<section class="panel" id="schedule"><h2>전형일정</h2><p class="sub">대학과 일정 항목을 각각 하나 이상 체크할 수 있습니다. 체크하지 않은 필터는 전체를 표시합니다. 달력의 일정을 누르면 대상과 세부 시각을 볼 수 있습니다.</p>
+<div class="bar schedule-filters"><div class="filter-col"><span class="filter-title" id="calSchoolTitle">대학명</span><details class="cal-filter" id="calSchool"><summary id="calSchoolValue" aria-labelledby="calSchoolTitle calSchoolValue">전체</summary><div class="cal-filter-panel" role="group" aria-label="대학 선택"><button type="button">모든 대학 보기</button><div class="cal-filter-list"></div></div></details></div><div class="filter-col"><span class="filter-title" id="calTypeTitle">일정 항목</span><details class="cal-filter" id="calType"><summary id="calTypeValue" aria-labelledby="calTypeTitle calTypeValue">전체</summary><div class="cal-filter-panel" role="group" aria-label="일정 항목 선택"><button type="button">모든 일정 항목 보기</button><div class="cal-filter-list"></div></div></details></div><label class="filter-col"><span class="filter-title">보기 방식</span><select id="view"><option value="calendar">월간 달력</option><option value="monthList">월별 목록</option><option value="allList">전체 일정 목록</option></select></label><button type="button" id="clearCal">필터 초기화</button></div>
 <div class="toolbar"><h3 id="calHeading" aria-live="polite"></h3><div class="actions" id="monthButtons"><button type="button" id="prev" aria-label="이전 달">‹ 이전 달</button><button type="button" id="next" aria-label="다음 달">다음 달 ›</button><button type="button" id="first">첫 일정 달</button></div></div><p id="calendarHelpMobile" class="small calendar-help-mobile" hidden>일정을 누르면 정확한 시각과 세부 안내를 볼 수 있습니다.</p><div id="calBody"></div><p id="calNote" class="small" role="status"></p></section>
 <section class="panel" id="quota" hidden><h2>대학별 전공 모집인원</h2><p class="sub">대학을 먼저 선택하세요. 선택한 대학의 모집인원을 전형별로 확인하거나 학과·전공 이름으로 검색할 수 있습니다. 선발인원은 모집요강의 공식 모집단위 기준입니다.</p>
-<div class="bar"><label>대학<select id="quotaSchool"></select></label><label>전형<select id="track"></select></label><label>모집단위·전공 검색<input id="keyword" type="search" placeholder="예: 컴퓨터공학" autocomplete="off"></label><button type="button" id="clearQuota">필터 초기화</button></div><p id="quotaStatus" class="small" role="status"></p><div id="quotaBody"></div></section>
+<div class="bar aligned-filters"><label><span class="filter-title">대학명</span><select id="quotaSchool"></select></label><label><span class="filter-title">전형</span><select id="track"></select></label><label><span class="filter-title">모집단위·전공 검색</span><input id="keyword" type="search" placeholder="예: 컴퓨터공학" autocomplete="off"></label><button type="button" id="clearQuota">필터 초기화</button></div><p id="quotaStatus" class="small" role="status"></p><div id="quotaBody"></div></section>
 <section class="panel" id="method" hidden aria-labelledby="methodHeading"><h2 id="methodHeading">전형방법</h2><p class="sub">대학을 먼저 선택하세요. 선택한 대학의 전형방법을 전형별로 확인할 수 있습니다.</p>
-<div class="bar"><label>대학<select id="methodSchool"></select></label><label>전형<select id="methodTrack"></select></label><button type="button" id="clearMethod">필터 초기화</button></div><p id="methodStatus" class="small" role="status"></p><div id="methodBody"></div></section>
+<div class="bar aligned-filters"><label><span class="filter-title">대학명</span><select id="methodSchool"></select></label><label><span class="filter-title">전형</span><select id="methodTrack"></select></label><button type="button" id="clearMethod">필터 초기화</button></div><p id="methodStatus" class="small" role="status"></p><div id="methodBody"></div></section>
+<section class="panel" id="admission" hidden aria-labelledby="admissionHeading"><h2 id="admissionHeading">입학처</h2><p class="sub">2027학년도 편입학 모집요강과 대학 공식 안내를 기준으로 정리했습니다. 홈페이지 링크를 누르면 새 탭에서 열립니다.</p><div class="bar aligned-filters admission-filters"><label><span class="filter-title">대학명</span><select id="admissionSchool" aria-controls="admissionRows"></select></label></div><p id="admissionStatus" class="small admission-status" role="status"></p><div class="scroll"><table><caption id="admissionCaption">대학별 입학처 연락처</caption><thead><tr><th scope="col">대학명</th><th scope="col">입학 문의</th><th scope="col">공식 홈페이지</th></tr></thead><tbody id="admissionRows"></tbody></table></div></section>
 <footer class="panel"><details><summary>반영 자료와 확인 사항</summary><p id="version"></p><ul id="sources"></ul><p>이 페이지는 반영된 모집요강의 내용을 정리한 자료입니다. 지원 전 대학 입학처에서 정정 공지와 고사 세부 안내를 확인하세요.</p></details></footer></main>
 <dialog id="detail" aria-labelledby="detailTitle"><h3 id="detailTitle"></h3><div id="detailBody"></div><form method="dialog"><button autofocus>닫기</button></form></dialog>
 <!-- DATA:BEGIN -->
@@ -5750,10 +5797,71 @@ AI컴퓨터공학부|12 0 1 2 0 0 2|O|전공 심화과정
 7|2027-01-15|17:00|1단계 합격자 온라인 서류 업로드 마감. 일반·학사 학업계획서 입력 마감 포함.|4, 11|2단계
 5|2027-02-05|14:00 이후|입학처 홈페이지 발표(개별통지 없음). 등록 2/5~2/11 16:00. 일반·학사·간호(야) 추가합격 발표 1차 2/12, 2차 2/15, 3차 이후 2/18 18:00까지. 일반·학사·간호(야) 최종등록자의 원본서류는 2/5~2/25 등기우편 제출(2/25 도착분까지).|2, 4, 11, 17`.split('\n').map(l=>{const [i,...rest]=l.split('|');return [id,+i,...rest]}));
 }
+// 중앙대학교 · 동국대학교 2027학년도 편입학
+{
+ const id='cau27', tracks=['일반편입학','학사편입학'];
+ const rows=`서울:국어국문학과,8,1;영어영문학과,9,4;유럽문화학부/독일어문학,2,1;유럽문화학부/프랑스어문학,0,1;유럽문화학부/러시아어문학,0,1;아시아문화학부/일본어문학,4,1;아시아문화학부/중국어문학,5,1;철학과,2,1;역사학과,6,1;정치국제학과,5,1;공공인재학부,16,4;심리학과,8,2;문헌정보학과,2,1;사회복지학부,8,2;미디어커뮤니케이션학부,5,2;사회학과,8,1;도시계획·부동산학과,6,1;교육학과,3,0;유아교육과,4,0;영어교육과,3,0;경영학부/경영학,78,15,공통;광고홍보학과,7,2;경제학부,18,4;응용통계학과,5,1;국제물류학과,3,1,일반;산업보안학과,5,1,일반;물리학과,4,1;화학과,7,1;생명과학과,13,1;수학과,5,1;사회기반시스템공학부/건설환경플랜트공학,10,2,공통;사회기반시스템공학부/도시시스템공학,6,1,일반;건축학부/건축학(5년제),7,1,일반;건축학부/건축공학(4년제),9,1,일반;화학공학과,11,3,공통;기계공학부,23,5,공통;에너지시스템공학부,13,3,공통;전자전기공학부,41,8,공통;융합공학부/바이오메디컬공학,7,2,공통;융합공학부/나노소재공학,7,1,일반;소프트웨어학부,26,6,공통;AI학과,9,0,일반;약학부,5,0;간호학과,9,0
+다빈치:첨단소재공학과,12,0,일반;생명자원공학부/동물생명공학,7,0;생명자원공학부/식물생명공학,5,0;식품공학부/식품공학,6,0;식품공학부/식품영양학,3,0,일반;시스템생명공학과,5,0;예술공학부,12,0;공연영상창작학부/사진,4,0;디자인학부/실내환경디자인,2,0;디자인학부/패션,4,0;음악학부/성악,2,0;전통예술학부/음악예술,2,0;스포츠과학부/골프,3,0`.split('\n').flatMap(l=>{const [camp,list]=l.split(':');return list.split(';').map(r=>{const [unit,a,b,p]=r.split(','),[u,m='']=unit.split('/');return [u,[+a,+b],m,camp+'캠퍼스'+(p?' · 우선선발: '+(p==='공통'?'일반·학사':'일반만'):'')+(u==='전통예술학부'?' · 가야금·거문고·아쟁·해금·대금·피리':'')];});});
+ S[id]={name:'중앙대학교',short:'중앙대',file:'2027 중앙대.pdf',refs:'PDF 6~10, 14, 16~23, 29~32, 36쪽',tracks,totals:[499,87],quotaRef:'PDF 6~7, 16~17, 29쪽',quotaNote:'서울·다빈치 총 586명. 우선선발은 해당 모집단위 정원에 포함(최대 50%, 경영학부 경영학전공 최대 60%, 소수점 이하 버림)되며, 일반선발은 우선선발 합격자를 제외한 인원을 선발합니다.',rows};
+ const step='1단계 필기 100%(5배수) → 2단계 1단계 성적 60% + 서류평가 40%', priority='일괄합산: 서류평가 30% + 자격실적 심사 30% + 전적대학 성적 30% + 면접 10%';
+ const subject='지정 1과목: 영어, 수학(가), 수학(나), 일반물리학, 일반화학, 일반생물학 중 모집단위별 1과목.';
+ D.methods[id]=[
+ [tracks[0],'필기 실시 모집단위(약학부 제외)',step,subject,'19~21'],
+ [tracks[0],'약학부','1단계 필기 100%(10배수) → 2단계 1단계 성적 60% + 서류평가 30% + 면접 10%','일반화학·일반생물학 각 50%. 두 과목 모두 응시.','20~21'],
+ [tracks[0],'생명공학대학·예술공학대학·첨단소재공학과·공연영상창작학부(사진)·디자인학부(실내환경디자인·패션)','일괄합산: 서류평가 40% + 공인어학성적 30% + 전적대학 성적 30%','별도 필기 없음. 공인어학성적 필수 제출.','20, 22'],
+ [tracks[0],'음악학부(성악)·전통예술학부(음악예술)·스포츠과학부(골프)','1단계 실기 100%(5배수) → 2단계 1단계 성적 60% + 서류평가 40%','모집단위별 실기 과제 상이.','20, 23~24'],
+ ['우선선발(일반)','경영학부(경영학)·국제물류학과·산업보안학과·공과대학·창의ICT공과대학·소프트웨어대학·식품공학부(식품영양학)',priority,'경영학은 공인회계사, 국제물류는 관세사 또는 변리사, 나머지는 변리사 1차 이상 합격. 2026.01.01. 이후 자격 취득자.','16~19'],
+ [tracks[1],'학사편입 일반선발 전체',step,subject,'29~31'],
+ ['우선선발(학사)','경영학부(경영학)·건설환경플랜트공학·화학공학과·기계공학부·에너지시스템공학부·전자전기공학부·바이오메디컬공학·소프트웨어학부',priority,'경영학은 공인회계사, 나머지는 변리사 1차 이상 합격. 2026.01.01. 이후 자격 취득자.','29~31']];
+ D.events.push(...`0|2026-12-08|10:00|일반·학사편입 일반선발 및 우선선발 온라인 원서접수 시작.|8~10
+1|2026-12-10|18:00|18:00 전에 기본자료 입력을 완료한 지원자만 18:20까지 결제 가능.|8~10
+8|2027-01-08||성악·음악예술·골프. 모집단위별 시간이 다르며, 고사장과 유의사항은 1/5 입학처 공지.|7, 10, 23|일반선발 실기
+2|2027-01-10|10:00~11:00|09:00까지 입실. 영어: 인문·사회과학·사범(일반편입)·경영학·광고홍보·간호(일반편입). 일반화학: 화학과·약학부. 약학부는 2교시도 응시. 고사장·유의사항 1/5 공지.|6~7, 10|1교시
+2|2027-01-10|14:00~15:00|13:00까지 입실. 수학(가): 경제·응용통계·국제물류. 수학(나): 산업보안·수학과·공과대학(첨단소재공학 제외)·창의ICT공과대학·소프트웨어대학. 일반물리학: 물리학과. 일반생물학: 생명과학과·약학부.|6~7, 10|2교시
+4|2027-01-15||일반선발 1단계 합격자 발표. 발표 이후 온라인 서류제출 시작.|8, 10
+6|2027-01-15||일반선발 1단계 합격자 및 별도 필기 없는 일반선발 해당 모집단위 지원자, 우선선발 지원자 대상. 합격자 발표 이후 서류 업로드 및 학업계획서 입력.|8, 10, 19, 30
+7|2027-01-16|16:00|서류 온라인 업로드, 학업계획서 및 해당자 학업능력 입증서류 요약서 입력 마감.|8, 10, 19, 30
+3|2027-01-30||일반선발 약학부 및 우선선발 전체. 우선선발 고사장·유의사항은 1/22 입학처 공지.|10, 19, 30|약학부·우선선발
+5|2027-02-11||최초 등록 2/11~2/12(마감 시각 별도 안내). 충원 발표 2/13~2/18 18:00, 충원 등록 2/13~2/19(차수별 기한 별도 안내). 최종합격자 원본서류는 합격자 유의사항을 확인해 등기우편 제출.|10, 14, 36`.split('\n').map(l=>{const [i,...r]=l.split('|');return [id,+i,...r];}));
+}
+{
+ const id='dgu27', tracks=['일반편입학(일반)','학사편입학','농어촌학생','특성화고교졸업자','기초생활수급자 및 차상위계층','특성화고 등을 졸업한 재직자'];
+ const rows=`서울:불교학부/일반,110000;불교학부/승려,110000;국어국문·문예창작학부/국어국문학·문예창작학·뉴미디어한국어문화,020000;영어영문학부/영어문학,110000;영어영문학부/영어통번역학,011000;일본학과,010000;중어중문학과,010000;사학과,110000;수학과,010000;화학과,010000;통계학과,010000;물리학과,101000;법학과,031010;정치외교학전공,010000;행정학전공,010000;경제학과,130000;국제통상학과,020100;사회학전공,100000;미디어커뮤니케이션학전공,011000;광고홍보학과,011000;사회복지학과,100010;경영학과,040000;회계학과,031010;경영정보학과,020000
+바이오메디:바이오환경과학과,010000;생명과학과,111000;식품생명공학과,011000;의생명공학과,110000
+서울:전자전기공학부,150010;정보통신공학과,031000;건설환경공학과,011000;화공생물공학과,120000;기계로봇에너지공학과,20 1 2 0 1 0;건축공학부/건축공학,010000;산업시스템공학과,021000;에너지신소재공학과,010000;컴퓨터·AI학부,29 1 1 0 0 0;시스템반도체학부,710000;가정교육과,100000;영화영상학과,010000;융합보안학과,000004;사회복지상담학과,000006;글로벌무역학과,000003`.split('\n').flatMap(l=>{const [camp,list]=l.split(':');return list.split(';').map(r=>{const [unit,q]=r.split(','),[u,m='']=unit.split('/');return [u,q.split(q.includes(' ')?' ':'').map(Number),m,camp+'캠퍼스'+(u==='국어국문·문예창작학부'?' · 모집단위 통합 선발, 졸업 시 전공 결정':'')];});});
+ S[id]={name:'동국대학교(서울)',short:'동국대',file:'2027 동국대.pdf',refs:'PDF 3~9, 12~13쪽',tracks,totals:[69,56,14,1,5,13],quotaRef:'PDF 6~7쪽(요강 4~5쪽)',quotaNote:'총 158명(일반편입 일반 69명, 지원자격별 일반편입 33명, 학사 56명). 바이오시스템대학 수업은 서울캠퍼스 소속 바이오메디캠퍼스(고양)에서 진행합니다.',rows};
+ const groups=['인문·자연','인문·자연·영화영상학과','인문·자연','인문','인문·자연','인문'];
+ D.methods[id]=tracks.map((t,i)=>[t,groups[i],`1단계 필답고사 100%(${[5,8,7,5,5,5][i]}배수) → 2단계 필답고사 70% + 전적대학 성적 30%`,(groups[i]==='인문'?'인문 영어 100%(40문항, 70분).':(i===1?'인문·영화영상학과':'인문')+' 영어 100%(40문항, 70분). 자연 영어 40% + 수학 60%(각 20문항, 총 90분).')+' 전적대학 성적은 백분위를 반영하며, 해당자는 비교성적 적용.','12~13']);
+ D.events.push(...`0|2026-12-21|10:00|진학어플라이에서 동국대학교 서울캠퍼스 선택. 최초 접수 시 제출서류 없음.|5, 8
+1|2026-12-23|17:00|17:00 전에 원서 작성을 완료한 경우에만 17:15까지 전형료 결제 가능.|5, 8~9
+2|2027-01-10|10:00~11:30|서울캠퍼스. 영어 20문항·수학 20문항(90분). 고사장은 1/5 입학처 공지 예정.|5, 12|자연계열
+2|2027-01-10|13:30~14:40|서울캠퍼스. 영어 40문항(70분). 고사장은 1/5 입학처 공지 예정.|5, 12|인문계열·영화영상학과
+4|2027-01-13||발표 예정. 합격자는 발표 이후 1/15 16:00까지 2단계 전형료 납부(미납 시 응시자격 상실).|5, 8
+6|2027-01-13||1단계 합격자 발표 이후 진학어플라이 나의 원서관리에서 PDF 업로드 시작. 전형료 납부 마감은 서류제출 마감과 다름(1/15 16:00).|5, 8~9
+7|2027-01-16|16:00|1단계 합격자 PDF 온라인 서류제출 마감.|5, 8~9
+5|2027-02-05||발표 예정. 최초 등록 2/10~2/12 16:00, 충원 발표 2/13~2/18 18:00, 충원 등록 2/19 16:00. 최종등록자 원본서류는 2/24까지 등기우편 제출(당일 우편 소인 유효).|5, 8~9`.split('\n').map(l=>{const [i,...r]=l.split('|');return [id,+i,...r];}));
+ D.updated='2026.12.04';
+}
 const options=(el,pairs)=>{el.replaceChildren(...pairs.map(([v,t])=>new Option(t,v)))};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const entries=Object.entries(S), schoolOptions=entries.map(([id,s])=>[id,s.name]).sort((a,b)=>a[1].localeCompare(b[1],'ko-KR')).map(([id,label])=>[id,id==='mirae27'?'연세대학교(미래)':id==='ku'?'건국대학교(서울)':label]);
-options($('calSchool'),[['','모든 대학'],...schoolOptions]);options($('calType'),[['','모든 일정 항목'],...D.types.map((t,i)=>[String(i),t])]);
+function makeCalFilter(id,title,pairs){
+ const root=$(id), picked=new Set(), summary=root.querySelector('summary');
+ const items=pairs.map(([value,text])=>{
+  const row=document.createElement('label'), box=document.createElement('input');
+  box.type='checkbox';box.value=value;box.autocomplete='off';row.append(box,text);
+  box.onchange=()=>{if(box.checked)picked.add(value);else picked.delete(value);update();refreshCalFilters()};
+  return {row,box};
+ });
+ const update=()=>{summary.textContent=picked.size?`${picked.size}개 선택`:'전체'};
+ const reset=()=>{picked.clear();for(const {box} of items)box.checked=false;update()};
+ root.querySelector('.cal-filter-list').replaceChildren(...items.map(({row})=>row));
+ root.querySelector('button').onclick=()=>{reset();refreshCalFilters()};
+ root.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.open){root.open=false;summary.focus();event.preventDefault()}});
+ reset();return {picked,reset};
+}
+const calSchool=makeCalFilter('calSchool','대학',schoolOptions);
+const calType=makeCalFilter('calType','일정 항목',D.types.map((t,i)=>[String(i),t]));
 for(const id of ['quotaSchool','methodSchool']){options($(id),[['','대학 선택'],...schoolOptions]);$(id).options[0].disabled=true;$(id).selectedIndex=0;}
 const weeks=['일','월','화','수','목','금','토'];const z=n=>String(n).padStart(2,'0');const split=d=>d.split('-').map(Number);
 const fullDate=d=>{const [y,m,a]=split(d);return `${y}.${z(m)}.${z(a)}.(${weeks[new Date(y,m-1,a).getDay()]})`};
@@ -5793,9 +5901,54 @@ function calendarGroups(items){
  return [...groups.values()];
 }
 const startMonth=events[0].date.slice(0,7);let [year,month]=split(startMonth);const monthId=()=>`${year}-${z(month)}`;
-const tabs=[['tabCal','schedule'],['tabQuota','quota'],['tabMethod','method']];
+// 신규 대학 추가 시 동일한 모집요강 파일명으로 아래에 문의처도 추가합니다. 표는 대학명으로 자동 정렬됩니다.
+const admissionData=`가천대|1577-0067|http://admission1.gachon.ac.kr/admission/html/transfer/qna.asp|입학처 대표번호
+가톨릭대|02-2164-4587, 02-2164-4197|https://ipsi.catholic.ac.kr|성심 입학팀 · 간호 02-3147-8126~8129 / 신학 02-740-9877
+강남대|031-280-3851~3854|https://admission.kangnam.ac.kr
+건국대|02-450-0007|https://admission.konkuk.ac.kr|서울캠퍼스
+건국대(글로컬)|043-840-3265|https://enter.kku.ac.kr|편입학 담당 · 대표 043-840-3000
+경기대|031-249-9997~9999|https://enter.kyonggi.ac.kr|수원·서울 공통
+경희대|1544-2828|https://iphak.khu.ac.kr|서울 1번 · 국제 2번
+고려대|02-3290-5161~5163|https://oku.korea.ac.kr|서울캠퍼스
+광운대|02-940-5640~5643|https://iphak.kw.ac.kr
+국민대|02-910-4123~4128, 02-910-5703~5717|https://admission.kookmin.ac.kr
+단국대(죽전)|031-8005-2550~2553|https://ipsi.dankook.ac.kr|죽전캠퍼스
+단국대(천안)|041-550-1234~1236|https://ipsi.dankook.ac.kr|천안캠퍼스
+동국대|02-2260-8861|https://ipsi.dongguk.edu|서울캠퍼스
+동덕여대|02-940-4047~4049|https://ipsi.dongduk.ac.kr
+서강대|02-705-8621|https://admission.sogang.ac.kr
+서울대|02-880-5022|https://admission.snu.ac.kr|학사편입학 전형 총괄
+서울시립대|02-6490-6180~6181|https://admission.uos.ac.kr
+세종대|02-3408-3456, 02-3408-4455|https://ipsi.sejong.ac.kr
+수원대|031-229-8420~8422|https://ipsi.suwon.ac.kr
+숙명여대|02-710-9920|https://admission.sookmyung.ac.kr
+숭실대|02-820-0050~0053|https://admission.ssu.ac.kr
+아주대|031-219-3200~3202|https://www.iajou.ac.kr
+연세대|02-2123-4131|https://admission.yonsei.ac.kr|서울캠퍼스
+연세대(미래)|033-760-2828|https://admission.yonsei.ac.kr/mirae|미래캠퍼스
+용인대|031-8020-2917~2918, 031-8020-3092~3094|https://ipsi.yongin.ac.kr
+이화여대|02-3277-7000|https://admission.ewha.ac.kr
+인하대|032-860-7221~7222|https://admission.inha.ac.kr
+중앙대|02-820-6393|https://admission.cau.ac.kr|서울·다빈치 공통
+항공대|02-300-0228|https://ibhak.kau.ac.kr
+한양대|02-2220-2000|https://go.hanyang.ac.kr/gate.do|서울캠퍼스 · 편입학 3번
+홍익대|02-320-1056~1058|https://admission.hongik.ac.kr|서울·세종 입학 안내`.split('\n').map(line=>line.split('|'));
+const admissionNames=new Map(schoolOptions.map(([id,name])=>[(S[id].file||'').replace(/^2027\s*|\.pdf$/gi,''),name]));
+const admissionLabels={'가천대':'가천대학교','가톨릭대':'가톨릭대학교','강남대':'강남대학교','건국대':'건국대학교(서울)','건국대(글로컬)':'건국대학교(글로컬)','경기대':'경기대학교','경희대':'경희대학교','고려대':'고려대학교(서울)','광운대':'광운대학교','국민대':'국민대학교','단국대(죽전)':'단국대학교(죽전)','단국대(천안)':'단국대학교(천안)','동국대':'동국대학교(서울)','동덕여대':'동덕여자대학교','서강대':'서강대학교','서울대':'서울대학교','서울시립대':'서울시립대학교','세종대':'세종대학교','수원대':'수원대학교','숙명여대':'숙명여자대학교','숭실대':'숭실대학교','아주대':'아주대학교','연세대':'연세대학교(서울)','연세대(미래)':'연세대학교(미래)','용인대':'용인대학교','이화여대':'이화여자대학교','인하대':'인하대학교','중앙대':'중앙대학교','항공대':'한국항공대학교','한양대':'한양대학교(서울)','홍익대':'홍익대학교'};
+const admissionRows=admissionData.map(([key,...info])=>[admissionLabels[key]||admissionNames.get(key)||key,...info]).sort((a,b)=>a[0].localeCompare(b[0],'ko-KR'));
+const admissionSchool=$('admissionSchool');
+admissionSchool.replaceChildren(new Option('전체 대학',''),...admissionRows.map(([name],i)=>new Option(name,String(i))));
+function renderAdmissions(){
+ const index=admissionSchool.value;
+ const shown=index===''?admissionRows:[admissionRows[Number(index)]].filter(Boolean);
+ $('admissionStatus').textContent=`${shown.length}개 대학·캠퍼스 표시`;
+ $('admissionRows').innerHTML=shown.map(([name,phone,url,note])=>`<tr><th scope="row">${esc(name).replace('(','<wbr>(')}</th><td class="admission-contact">${phone.split(/,\s*/).map(number=>`<span class="admission-phone">${esc(number)}</span>`).join(', ')}${note?`<small>${esc(note)}</small>`:''}</td><td><a href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(name)} 입학처 공식 홈페이지 (새 탭)"><span class="admission-link-full">${esc(url.replace(/^https?:\/\//,''))}</span><span class="admission-link-mobile">공식 홈페이지</span></a></td></tr>`).join('');
+}
+admissionSchool.addEventListener('change',renderAdmissions);
+renderAdmissions();
+const tabs=[['tabCal','schedule'],['tabQuota','quota'],['tabMethod','method'],['tabAdmission','admission']];
 for(const [button,section] of tabs)$(button).onclick=()=>{for(const [b,s] of tabs){$(s).hidden=s!==section;$(b).setAttribute('aria-pressed',String(s===section))}};
-function filtered(){return events.filter(e=>(!$('calSchool').value||e.school===$('calSchool').value)&&(!$('calType').value||e.type===Number($('calType').value)))}
+function filtered(){return events.filter(e=>(!calSchool.picked.size||calSchool.picked.has(e.school))&&(!calType.picked.size||calType.picked.has(String(e.type))))}
 function calendarEventText(e){
  const phase=({0:'start',1:'end',6:'start',7:'end'})[e.type];
  if(!phase)return `<span>${esc(calendarLabel(e))}</span>`;
@@ -5820,13 +5973,14 @@ function renderCal(){
   }
   $('calBody').innerHTML=`<div class="scroll calendar-scroll"><table class="cal" aria-label="${year}년 ${month}월 달력"><thead><tr>${weeks.map(d=>`<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table></div>`;
  }else $('calBody').innerHTML=`<ul class="agenda">${shown.map(e=>`<li><p><strong>${esc(fullDate(e.date))} ${esc(e.time)}</strong></p><p><span class="badge" data-type="${e.type}">${esc(S[e.school].short)}</span><strong>${esc(label(e))}</strong></p><p>${esc(e.note)}</p><p class="small">${esc(source(e))}</p></li>`).join('')}</ul>`;
- $('calNote').textContent=$('calType').value==='4'&&!list.length?'선택한 범위의 반영 모집요강에는 별도 1단계 합격자 발표일이 명시되어 있지 않습니다.':(shown.length?(mode==='calendar'?`달력에 표시된 일정 ${cards.length}건 · 일정을 누르면 세부 시간과 안내를 볼 수 있습니다.`:`표시 일정 ${shown.length}건 · 시각은 한국시간 기준이며, 미기재 시 시각을 표시하지 않습니다.`):'표시할 일정이 없습니다. 다른 달 또는 필터를 선택하세요.');
+ $('calNote').textContent=calType.picked.size===1&&calType.picked.has('4')&&!list.length?'선택한 범위의 반영 모집요강에는 별도 1단계 합격자 발표일이 명시되어 있지 않습니다.':(shown.length?(mode==='calendar'?`달력에 표시된 일정 ${cards.length}건 · 일정을 누르면 세부 시간과 안내를 볼 수 있습니다.`:`표시 일정 ${shown.length}건 · 시각은 한국시간 기준이며, 미기재 시 시각을 표시하지 않습니다.`):'표시할 일정이 없습니다. 다른 달 또는 필터를 선택하세요.');
 }
 function jump(delta){const d=new Date(year,month-1+delta,1);year=d.getFullYear();month=d.getMonth()+1;renderCal()}
 function firstMonth(){[year,month]=split(filtered()[0]?.date.slice(0,7)||startMonth)}
 $('prev').onclick=()=>jump(-1);$('next').onclick=()=>jump(1);$('first').onclick=()=>{firstMonth();renderCal()};
-$('calSchool').onchange=$('calType').onchange=()=>{if(!filtered().some(e=>e.date.startsWith(monthId())))firstMonth();renderCal()};$('view').onchange=renderCal;
-$('clearCal').onclick=()=>{$('calSchool').value='';$('calType').value='';$('view').value='calendar';firstMonth();renderCal()};
+function refreshCalFilters(){if(!filtered().some(e=>e.date.startsWith(monthId())))firstMonth();renderCal()}
+$('view').onchange=renderCal;
+$('clearCal').onclick=()=>{calSchool.reset();calType.reset();$('calSchool').open=false;$('calType').open=false;$('view').value='calendar';firstMonth();renderCal()};
 const eventsById=new Map(events.map(e=>[e.id,e]));
 $('calBody').onclick=ev=>{
  const button=ev.target.closest('button[data-ids]');if(!button)return;
